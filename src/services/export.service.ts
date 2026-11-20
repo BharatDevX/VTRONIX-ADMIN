@@ -64,8 +64,8 @@ export function printTableReport(
     h1{font-size:20px;margin:5px 0}.sub{font-size:12px;color:#64748b}.meta{font-size:11px;color:#64748b;margin-top:8px}
     table{width:100%;border-collapse:collapse;font-size:10px}th{background:#0f172a;color:white;text-align:left;padding:8px;border:1px solid #dbe2ea}td{padding:7px;border:1px solid #dbe2ea;vertical-align:top}tr:nth-child(even){background:#f8fafc}
     .footer{margin-top:14px;font-size:10px;color:#64748b;text-align:right}@media print{.no-print{display:none}}
-  </style></head><body><div class="header"><div class="brand">VETRONIX</div><h1>${escapeHtml(title)}</h1><div class="sub">${escapeHtml(subtitle)}</div><div class="meta">Generated: ${escapeHtml(new Date().toLocaleString("en-IN"))} · Records: ${rows.length}</div></div>
-  <table><thead><tr>${columns.map((column) => `<th>${escapeHtml(column.label)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${columns.map((column) => `<td>${escapeHtml(row[column.key])}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="footer">Vetronix ERP · Admin Report</div></body></html>`);
+  </style></head><body><div class="header"><div class="brand">TRACKZY</div><h1>${escapeHtml(title)}</h1><div class="sub">${escapeHtml(subtitle)}</div><div class="meta">Generated: ${escapeHtml(new Date().toLocaleString("en-IN"))} · Records: ${rows.length}</div></div>
+  <table><thead><tr>${columns.map((column) => `<th>${escapeHtml(column.label)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${columns.map((column) => `<td>${escapeHtml(row[column.key])}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="footer">Trackzy ERP · Admin Report</div></body></html>`);
   popup.document.close();
   popup.focus();
   window.setTimeout(() => { popup.print(); popup.close(); }, 250);
@@ -111,7 +111,7 @@ export function renderSalesInvoicePdf(popup: Window, sale: SalesInvoicePdfData) 
     : `<tr><td colspan="6" class="empty">No product details recorded for this invoice.</td></tr>`;
 
   popup.document.open();
-  popup.document.write(`<!doctype html><html><head><title>Vetronix Sales Invoice - ${escapeHtml(sale.invoice_no)}</title><style>
+  popup.document.write(`<!doctype html><html><head><title>Trackzy Sales Invoice - ${escapeHtml(sale.invoice_no)}</title><style>
     @page{size:A4 portrait;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;color:#172033;margin:0;font-size:11px}
     .brand{font-size:24px;font-weight:800;letter-spacing:1px;text-align:center;margin-bottom:18px}
     .top{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid #172033}
@@ -120,7 +120,7 @@ export function renderSalesInvoicePdf(popup: Window, sale: SalesInvoicePdfData) 
     .total td{font-weight:800;font-size:11px;background:#eef2f7}.total-label{text-align:right}.empty{text-align:center;color:#64748b;padding:14px}
     .footer{margin-top:18px;font-size:9px;color:#64748b;text-align:right}@media print{.no-print{display:none}}
   </style></head><body>
-    <div class="brand">VETRONIX</div>
+    <div class="brand">TRACKZY</div>
     <div class="top">
       <div><div class="meta-label">Date</div><div class="meta-value">${escapeHtml(sale.sale_date)}</div></div>
       <div><div class="meta-label">Employee Name</div><div class="meta-value">${escapeHtml(sale.employee_name)}</div></div>
@@ -134,7 +134,7 @@ export function renderSalesInvoicePdf(popup: Window, sale: SalesInvoicePdfData) 
       ${productRows}
       <tr class="total"><td colspan="5" class="total-label">Total</td><td class="num">${money(sale.total_amount)}</td></tr>
     </tbody></table>
-    <div class="footer">Vetronix ERP · Sales Invoice</div>
+    <div class="footer">Trackzy ERP · Sales Invoice</div>
   </body></html>`);
   popup.document.close();
   popup.focus();
@@ -168,7 +168,7 @@ export function renderEmployeeTrackingPdf(popup: Window, data: EmployeeTrackingP
     : "—";
 
   popup.document.open();
-  popup.document.write(`<!doctype html><html><head><title>Vetronix Live Tracking - ${escapeHtml(data.employeeName)} - ${escapeHtml(data.date)}</title><style>
+  popup.document.write(`<!doctype html><html><head><title>Trackzy Live Tracking - ${escapeHtml(data.employeeName)} - ${escapeHtml(data.date)}</title><style>
     @page{size:A4 portrait;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;color:#172033;margin:0;font-size:11px}
     .brand{font-size:24px;font-weight:800;letter-spacing:1px;text-align:center;margin-bottom:14px}
     .header-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid #172033}
@@ -177,7 +177,7 @@ export function renderEmployeeTrackingPdf(popup: Window, data: EmployeeTrackingP
     .label{font-weight:800;background:#f1f5f9;width:20%}.value{width:30%}.middle{white-space:normal}.km{font-weight:800}
     .footer{margin-top:18px;font-size:9px;color:#64748b;text-align:right}@media print{.no-print{display:none}}
   </style></head><body>
-    <div class="brand">VETRONIX</div>
+    <div class="brand">TRACKZY</div>
     <div class="header-meta">
       <div><div class="meta-label">Employee Name</div><div class="meta-value">${escapeHtml(data.employeeName)}</div></div>
       <div><div class="meta-label">Date</div><div class="meta-value">${escapeHtml(data.date)}</div></div>
@@ -191,7 +191,7 @@ export function renderEmployeeTrackingPdf(popup: Window, data: EmployeeTrackingP
         <tr><td class="label">Vehicle Type</td><td colspan="3" class="value">${escapeHtml(data.vehicleType)}</td></tr>
       </tbody>
     </table>
-    <div class="footer">Vetronix ERP · Employee Live Tracking</div>
+    <div class="footer">Trackzy ERP · Employee Live Tracking</div>
   </body></html>`);
   popup.document.close();
   popup.focus();
@@ -245,7 +245,7 @@ export function renderOrderFormPdf(popup: Window, order: OrderFormPdfData) {
     : `<tr><td colspan="6" class="empty">No product details recorded for this order.</td></tr>`;
 
   popup.document.open();
-  popup.document.write(`<!doctype html><html><head><title>Vetronix Order Form - ${escapeHtml(order.order_number)}</title><style>
+  popup.document.write(`<!doctype html><html><head><title>Trackzy Order Form - ${escapeHtml(order.order_number)}</title><style>
     @page{size:A4 portrait;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;color:#172033;margin:0;font-size:11px}
     .brand{font-size:24px;font-weight:800;letter-spacing:1px;text-align:center;margin-bottom:18px}
     .top{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid #172033}
@@ -254,7 +254,7 @@ export function renderOrderFormPdf(popup: Window, order: OrderFormPdfData) {
     .total td{font-weight:800;font-size:11px;background:#eef2f7}.total-label{text-align:right}.empty{text-align:center;color:#64748b;padding:14px}
     .footer{margin-top:18px;font-size:9px;color:#64748b;text-align:right}@media print{.no-print{display:none}}
   </style></head><body>
-    <div class="brand">VETRONIX</div>
+    <div class="brand">TRACKZY</div>
     <div class="top">
       <div><div class="meta-label">Date</div><div class="meta-value">${escapeHtml(order.sale_date)}</div></div>
       <div><div class="meta-label">Employee Name</div><div class="meta-value">${escapeHtml(order.employee_name)}</div></div>
@@ -267,7 +267,7 @@ export function renderOrderFormPdf(popup: Window, order: OrderFormPdfData) {
       ${productRows}
       <tr class="total"><td colspan="5" class="total-label">Total</td><td class="num">${money(order.total_amount)}</td></tr>
     </tbody></table>
-    <div class="footer">Vetronix ERP · Order Form</div>
+    <div class="footer">Trackzy ERP · Order Form</div>
   </body></html>`);
   popup.document.close();
   popup.focus();

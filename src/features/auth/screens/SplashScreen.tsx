@@ -241,7 +241,7 @@ export default function SplashScreen() {
               <Image style={styles.test} source={require("../../../../assets/images/logo.png")} />
             </View>
 
-            <Text style={styles.logo}>Vetronix</Text>
+            <Text style={styles.logo}>Trackzy</Text>
 
             <View style={styles.accentBar} />
           </Animated.View>
@@ -266,7 +266,7 @@ export default function SplashScreen() {
       </View>
 
       <Animated.View style={[styles.footer, { opacity: footerOpacity }]}>
-        <Text style={styles.footerText}>Powered by Vetronix</Text>
+        <Text style={styles.footerText}>Powered by Trackzy</Text>
         <Text style={styles.footerVersion}>Version 1.0</Text>
       </Animated.View>
     </View>

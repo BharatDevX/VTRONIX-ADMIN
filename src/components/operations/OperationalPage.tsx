@@ -56,7 +56,7 @@ export function OperationalPage<T>({
               onClick={() => {
                 const rows = rowsForExport(data);
                 const keys = Object.keys(rows[0] ?? {});
-                printTableReport(title, "Vetronix ERP report", keys.map((key) => ({ key, label: key.replace(/_/g, " ").replace(/\b\w/g, (character) => character.toUpperCase()) })), rows);
+                printTableReport(title, "Trackzy ERP report", keys.map((key) => ({ key, label: key.replace(/_/g, " ").replace(/\b\w/g, (character) => character.toUpperCase()) })), rows);
               }}
               variant="outline"
             >

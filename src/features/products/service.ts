@@ -62,14 +62,30 @@ export async function getProducts(params: PaginatedQuery): Promise<PaginatedResp
 }
 
 export async function createProduct(payload: Omit<Product, "id" | "created_at" | "updated_at">) {
-  const duplicateCheck = await supabase.from("products").select("id").or(`product_name.ilike.%${payload.product_name}%`).limit(1);
+  const productNamePattern = payload.product_name.trim().replace(/[\\%_]/g, "\\$&");
+  const duplicateCheck = await supabase
+    .from("products")
+    .select("pack_size, pack_uom, box_size, box_uom")
+    .ilike("product_name", productNamePattern);
 
   if (duplicateCheck.error) {
     throw duplicateCheck.error;
   }
 
-  if ((duplicateCheck.data ?? []).length > 0) {
-    throw new Error("Product with this name already exists.");
+  const hasSamePackaging = (duplicateCheck.data ?? []).some((existing) => {
+    const sameUnit = (existingUnit: string | null, payloadUnit: string | null | undefined) =>
+      (existingUnit ?? "").trim().toLowerCase() === (payloadUnit ?? "").trim().toLowerCase();
+
+    return (
+      (existing.pack_size ?? null) === (payload.pack_size ?? null) &&
+      sameUnit(existing.pack_uom, payload.pack_uom) &&
+      (existing.box_size ?? null) === (payload.box_size ?? null) &&
+      sameUnit(existing.box_uom, payload.box_uom)
+    );
+  });
+
+  if (hasSamePackaging) {
+    throw new Error("A product with this name and packaging already exists.");
   }
 
   const { data, error } = await supabase.from("products").insert({

@@ -202,7 +202,7 @@ const passwordInputRef = useRef<TextInput>(null);
           >
             <View style={styles.bannerGlass}>
               <Image
-                source={require("../../../../assets/images/vetronix-banner.png")}
+                source={require("../../../../assets/images/trackzy-banner.png")}
                 style={styles.bannerImage}
                 resizeMode="contain"
               />
@@ -357,7 +357,7 @@ const passwordInputRef = useRef<TextInput>(null);
           </Animated.View>
 
           <View style={styles.footer}>
-            <Text style={styles.footerText}>Powered by Vetronix</Text>
+            <Text style={styles.footerText}>Powered by Trackzy</Text>
             <Text style={styles.footerVersion}>Version 1.0</Text>
           </View>
         </ScrollView>

@@ -62,9 +62,23 @@ function ProductForm({ product, onDone, onFeedback }: { product?: Product; onDon
         onFeedback("Product created successfully.", "success");
       }
       onDone();
-    } catch (error) {
-      onFeedback(error instanceof Error ? error.message : "Unable to save product.", "error");
-    }
+    } 
+catch (error: any) {
+  console.error("PRODUCT SAVE ERROR:", error);
+
+  const errorMessage =
+    error?.message ||
+    error?.details ||
+    error?.hint ||
+    "Unknown error while saving product.";
+
+  console.error("Error code:", error?.code);
+  console.error("Error details:", error?.details);
+  console.error("Error hint:", error?.hint);
+
+  onFeedback(errorMessage, "error");
+}
+
   };
 
   return (

@@ -69,7 +69,7 @@ interface StatisticCardProps {
   icon: IconComponent;
 }
 
-// Replaced with the actual Vetronix company logo (transparent PNG).
+// Replaced with the actual Trackzy company logo (transparent PNG).
 const HEADER_IMAGE = require("../../../../assets/images/logo.png");
 
 const MENU_CATEGORIES: { title: string; items: MenuItem[] }[] = [
@@ -250,8 +250,8 @@ export default function HomeScreen() {
             </View>
 
             <View style={styles.centerBrand}>
-              <Text style={styles.topBarLabel}>VETRONIX</Text>
-              <Text style={styles.topBarSubLabel}>BIOTECH PVT. LTD.</Text>
+              <Text style={styles.topBarLabel}>TRACKZY</Text>
+              <Text style={styles.topBarSubLabel}>EMPLOYEE APP</Text>
             </View>
 
             <Pressable
@@ -462,7 +462,7 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.copyrightBar}>
-            <Text style={styles.copyrightText}>© 2026 VETRONIX BIOTECH PVT. LTD.</Text>
+            <Text style={styles.copyrightText}>© 2026 TRACKZY</Text>
             <Text style={styles.copyrightSubText}>
               ALL RIGHTS RESERVED • PROFESSIONAL HEALTHCARE SYSTEMS
             </Text>

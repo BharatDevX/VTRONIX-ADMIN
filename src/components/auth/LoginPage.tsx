@@ -36,7 +36,7 @@ export function LoginPage() {
           <div className="flex size-11 items-center justify-center rounded-xl bg-white text-slate-950 dark:bg-slate-800 dark:text-slate-200">
             <span className="text-base font-black">V</span>
           </div>
-          <h1 className="mt-8 max-w-2xl text-4xl font-semibold tracking-normal lg:text-6xl">Vetronix Admin ERP</h1>
+          <h1 className="mt-8 max-w-2xl text-4xl font-semibold tracking-normal lg:text-6xl">Trackzy Admin ERP</h1>
           <p className="mt-4 max-w-xl text-base text-slate-300">
             Enterprise command center for field teams, medical representatives, visits, sales, attendance, and live operations.
           </p>

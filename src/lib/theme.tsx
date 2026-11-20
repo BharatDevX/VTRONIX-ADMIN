@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 
 type Theme = "light" | "dark" | "system";
 
-const THEME_KEY = "vetronix-theme";
+const THEME_KEY = "trackzy-theme";
 
 interface ThemeContextValue {
   theme: Theme;

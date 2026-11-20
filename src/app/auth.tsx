@@ -56,7 +56,7 @@ async function loadProfile(user: User | null): Promise<AuthProfile | null> {
 }
 
 async function loadAdminPermissions(profile: AuthProfile): Promise<AdminPermissionState> {
-  // These five named management accounts are the initial Vetronix Admin accounts.
+  // These five named management accounts are the initial Trackzy Admin accounts.
   // Keep their access deterministic even if the permissions table is temporarily
   // unavailable or an RLS policy prevents the client from reading it.
   const normalizedName = profile.full_name.trim().toLowerCase().replace(/\s+/g, " ");
