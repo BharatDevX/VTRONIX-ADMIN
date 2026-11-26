@@ -120,7 +120,7 @@ export default function AppLayout() {
 />
           {!collapsed ? (
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">Trackzy</p>
+              <p className="truncate text-sm font-semibold">Vetronix</p>
               <p className="truncate text-xs text-slate-500 dark:text-slate-400">Admin ERP</p>
             </div>
           ) : null}

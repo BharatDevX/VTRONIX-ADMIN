@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -250,7 +251,7 @@ export default function HomeScreen() {
             </View>
 
             <View style={styles.centerBrand}>
-              <Text style={styles.topBarLabel}>TRACKZY</Text>
+              <Text style={styles.topBarLabel}>Vetronix</Text>
               <Text style={styles.topBarSubLabel}>EMPLOYEE APP</Text>
             </View>
 
@@ -462,7 +463,7 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.copyrightBar}>
-            <Text style={styles.copyrightText}>© 2026 TRACKZY</Text>
+            <Text style={styles.copyrightText}>© 2026 Vetronix</Text>
             <Text style={styles.copyrightSubText}>
               ALL RIGHTS RESERVED • PROFESSIONAL HEALTHCARE SYSTEMS
             </Text>

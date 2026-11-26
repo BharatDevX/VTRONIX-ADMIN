@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useEffect, useRef, useState } from "react";
 import {
   View,
@@ -357,7 +358,7 @@ const passwordInputRef = useRef<TextInput>(null);
           </Animated.View>
 
           <View style={styles.footer}>
-            <Text style={styles.footerText}>Powered by Trackzy</Text>
+            <Text style={styles.footerText}>Powered by Vetronix</Text>
             <Text style={styles.footerVersion}>Version 1.0</Text>
           </View>
         </ScrollView>

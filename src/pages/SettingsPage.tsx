@@ -20,7 +20,7 @@ export default function SettingsPage() {
   const settings = useOrganizationSettings();
   const save = useSaveOrganizationSettings();
   const form = useForm<SettingsForm>({
-    defaultValues: { address: "", branches: "", designations: "", name: "Trackzy" },
+    defaultValues: { address: "", branches: "", designations: "", name: "Vetronix" },
   });
 
   useEffect(() => {

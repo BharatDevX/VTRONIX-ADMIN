@@ -122,6 +122,7 @@ export type EmployeeOrderFormRow = {
 };
 
 export type EmployeeOrderFormDetails = {
+  payment_terms: string | null;
   order_number: string;
   sale_date: string;
   sale_type: "dealer" | "retailer" | "farmer" | string;
@@ -152,7 +153,7 @@ function resolveOrderCustomer(row: any, dealers: Map<string, string>, retailers:
 async function getOrderSalesRows(employeeId: string, orderNumber?: string) {
   let query = supabase
     .from("sales")
-    .select("id, order_number, sale_date, sale_type, hq, dealer_id, retailer_id, farmer_name, product_id, pack_size, box_count, quantity, rate, amount, created_at")
+    .select("id, order_number, payment_terms, sale_date, sale_type, hq, dealer_id, retailer_id, farmer_name, product_id, pack_size, box_count, quantity, rate, amount, created_at")
     .eq("employee_id", employeeId)
     .order("sale_date", { ascending: false })
     .order("created_at", { ascending: false });
@@ -255,6 +256,7 @@ export async function getEmployeeOrderFormDetails(
 
   return {
     order_number: String(first.order_number ?? first.id ?? ""),
+    payment_terms: first.payment_terms ?? null,
     sale_date: String(first.sale_date ?? ""),
     sale_type: String(first.sale_type ?? ""),
     hq: String(first.hq ?? ""),
